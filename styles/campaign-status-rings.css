@@ -1,0 +1,16 @@
+.campaign-status-rings-colors .cr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 20px;
+  overflow-y: auto;
+  flex: 1;
+  align-content: start;
+}
+.campaign-status-rings-colors .cr-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+}
+.campaign-status-rings-colors .cr-row img { width: 24px; height: 24px; border: none; background: #222; border-radius: 4px; }
+.campaign-status-rings-colors .cr-row input { width: 48px; height: 26px; padding: 0; }

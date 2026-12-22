@@ -1,0 +1,14 @@
+{
+  "id": "campaign-status-rings",
+  "title": "Campaign Status Rings",
+  "description": "Shows status effects as one segmented, color-coded ring around each token, with a small icon on every segment.",
+  "version": "0.1.0",
+  "authors": [{ "name": "Ryan Parker" }],
+  "compatibility": { "minimum": "14", "verified": "14" },
+  "relationships": {
+    "systems": [{ "id": "dnd5e", "type": "system", "compatibility": { "minimum": "6.0.0", "verified": "6.0.6" } }],
+    "requires": [{ "id": "lib-wrapper", "type": "module", "compatibility": {} }]
+  },
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/campaign-status-rings.css"]
+}
