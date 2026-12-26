@@ -6,6 +6,17 @@ const ID = "campaign-status-rings";
 const TOKEN = "foundry.canvas.placeables.Token.prototype";
 const get = key => game.settings.get(ID, key);
 
+/** Actor types that start without a ring: around a whole ship or cart it only gets in the way. */
+const OFF_BY_DEFAULT = new Set(["vehicle"]);
+const typeKey = type => `type-${type}`;
+
+/** Whether this token shows a ring: on for this user, and on for its type of actor. */
+function hasRing(token) {
+  if ( !get("enabled") ) return false;
+  const type = token.actor?.type;
+  return !game.settings.settings.has(`${ID}.${typeKey(type)}`) || get(typeKey(type));
+}
+
 /** Icon sprite -> { effect, status } */
 const sources = new WeakMap();
 
@@ -50,6 +61,19 @@ Hooks.once("init", () => {
   libWrapper.register(ID, `${TOKEN}._refreshEffects`, refreshEffects, "MIXED");
 });
 
+/** One switch for each type of actor the system (or a module) has. Registered once their names can be translated. */
+Hooks.once("i18nInit", () => {
+  for ( const type of game.documentTypes.Actor ) {
+    if ( type === CONST.BASE_DOCUMENT_TYPE ) continue;
+    const key = CONFIG.Actor.typeLabels?.[type] ?? "";
+    const label = game.i18n.has(key) ? game.i18n.localize(key) : type;
+    game.settings.register(ID, typeKey(type), {
+      name: `Rings on: ${label}`, scope: "world", config: true, type: Boolean, default: !OFF_BY_DEFAULT.has(type), onChange: redrawAll,
+      hint: "Off: these tokens keep Foundry's normal effect icons, for everyone."
+    });
+  }
+});
+
 Hooks.on("hoverToken", token => updateLabel(token));
 
 /** Let Foundry load the icons as usual, then remember which effect each one came from. */
@@ -74,7 +98,7 @@ function ringIcons(token) {
 }
 
 function refreshEffects(wrapped, ...args) {
-  if ( !get("enabled") ) return wrapped(...args);
+  if ( !hasRing(this) ) return wrapped(...args);
   const { effects } = this;
   const { width, height } = this.document.getSize();
 
@@ -116,7 +140,7 @@ function updateLabel(token) {
     if ( !effects.conditionRingLabel.destroyed ) effects.conditionRingLabel.destroy();
     effects.conditionRingLabel = null;
   }
-  if ( !token.hover || !get("enabled") || !get("hoverNames") ) return;
+  if ( !token.hover || !hasRing(token) || !get("hoverNames") ) return;
   const names = visibleNames(token);
   if ( !names.length ) return;
 

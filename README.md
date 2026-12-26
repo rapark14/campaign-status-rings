@@ -6,6 +6,7 @@ Replaces the stack of effect icons on a Foundry token with one ring around it, s
 - Preset colors for the D&D 5e conditions and statuses. Other effects use their own tint.
 - Players see only condition names on tokens they can't observe. The GM can change this.
 - Large overlay icons, such as the dead marker, stay in the middle of the token.
+- The GM can turn rings on or off for each type of actor. Vehicles start off and keep Foundry's normal effect icons.
 
 Needs Foundry V14, dnd5e 6.0 or later, and [libWrapper](https://foundryvtt.com/packages/lib-wrapper).
 
